@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meu Roteiro de Viagem Cronológico</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Tela de Desbloqueio Inicial -->
+    <div id="tela-login">
+      <h2>🔒 Roteiro Protegido</h2>
+      <p>Insira sua senha para descriptografar os dados:</p>
+      <input type="password" id="senha-input" placeholder="Digite sua senha" />
+      <button onclick="desbloquearRoteiro()">Desbloquear</button>
+    </div>
+
+    <!-- Área do Roteiro (Escondida por padrão) -->
+    <div id="area-roteiro" style="display: none">
+      <div class="header">
+        <h2>✈️ Roteiro de Viagem (19/06 a 26/06)</h2>
+        <button onclick="bloquearNovamente()" class="btn-fechar">
+          Bloquear e Sair
+        </button>
+      </div>
+
+      <!-- Formulário para adicionar atividades -->
+      <div class="form-grupo">
+        <input
+          type="text"
+          id="local-input"
+          placeholder="O que fazer? (Ex: Visitar o museu, Almoço no centro)"
+        />
+        <select id="data-select">
+          <option value="2026-06-19">Dia 1 - 19/06 (Sexta)</option>
+          <option value="2026-06-20">Dia 2 - 20/06 (Sábado)</option>
+          <option value="2026-06-21">Dia 3 - 21/06 (Domingo)</option>
+          <option value="2026-06-22">Dia 4 - 22/06 (Segunda)</option>
+          <option value="2026-06-23">Dia 5 - 23/06 (Terça)</option>
+          <option value="2026-06-24">Dia 6 - 24/06 (Quarta)</option>
+          <option value="2026-06-25">Dia 7 - 25/06 (Quinta)</option>
+          <option value="2026-06-26">Dia 8 - 26/06 (Sexta)</option>
+        </select>
+        <input
+          type="number"
+          id="gasto-input"
+          placeholder="Gasto estimado (R$)"
+        />
+        <button onclick="adicionarItem()">Adicionar ao Roteiro</button>
+      </div>
+
+      <!-- Seção de Relatório e Resumos -->
+      <div class="dashboard-box">
+        <div class="total-box">
+          <strong>💰 Gasto Total:</strong> R$
+          <span id="total-gastos">0.00</span>
+        </div>
+        <div class="email-box">
+          <input
+            type="email"
+            id="email-input"
+            placeholder="Seu e-mail para relatório"
+          />
+          <button
+            onclick="enviarRelatorioEmail()"
+            style="background-color: #3498db; margin: 0"
+          >
+            📧 Gerar E-mail de Despesas
+          </button>
+        </div>
+      </div>
+
+      <!-- Linha do Tempo / Dias da Viagem -->
+      <div class="cronograma-container">
+        <div class="dia-bloco" data-data="2026-06-19">
+          <h3>📅 19/06 - Sexta-feira</h3>
+          <div class="lista-atividades"></div>
+        </div>
+        <div class="dia-bloco" data-data="2026-06-20">
+          <h3>📅 20/06 - Sábado</h3>
+          <div class="lista-atividades"></div>
+        </div>
+        <div class="dia-bloco" data-data="2026-06-21">
+          <h3>📅 21/06 - Domingo</h3>
+          <div class="lista-atividades"></div>
+        </div>
+        <div class="dia-bloco" data-data="2026-06-22">
+          <h3>📅 22/06 - Segunda-feira</h3>
+          <div class="lista-atividades"></div>
+        </div>
+        <div class="dia-bloco" data-data="2026-06-23">
+          <h3>📅 23/06 - Terça-feira</h3>
+          <div class="lista-atividades"></div>
+        </div>
+        <div class="dia-bloco" data-data="2026-06-24">
+          <h3>📅 24/06 - Quarta-feira</h3>
+          <div class="lista-atividades"></div>
+        </div>
+        <div class="dia-bloco" data-data="2026-06-25">
+          <h3>📅 25/06 - Quinta-feira</h3>
+          <div class="lista-atividades"></div>
+        </div>
+        <div class="dia-bloco" data-data="2026-06-26">
+          <h3>📅 26/06 - Sexta-feira</h3>
+          <div class="lista-atividades"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
